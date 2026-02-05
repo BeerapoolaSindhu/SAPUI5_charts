@@ -1,0 +1,21 @@
+{
+  "ProductSet": [
+    {
+      "Prdname": "Laptop",
+      "Prdprice": 50000
+    },
+    {
+      "Prdname": "Mobile",
+      "Prdprice": 30000
+    },
+    {
+      "Prdname": "Tablet",
+      "Prdprice": 20000
+    },
+    {
+      "Prdname": "Monitor",
+      "Prdprice": 15000
+    }
+  ]
+}
+

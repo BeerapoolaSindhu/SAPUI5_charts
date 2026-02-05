@@ -1,0 +1,41 @@
+<mvc:View controllerName="com.demo.charts.controller.View1"
+    xmlns:mvc="sap.ui.core.mvc" xmlns:viz="sap.viz.ui5.controls" xmlns:viz.data="sap.viz.ui5.data" xmlns:viz.feeds="sap.viz.ui5.controls.common.feeds"
+     xmlns:core="sap.ui.core" xmlns="sap.m"> 
+    
+    <Page id="page" title="charts using SAPUI5">
+     <content> 
+       <Label id="_IDGenLabel" text="Select Type of Chart" class="sapUiSmallMargin"></Label> 
+          <Select id="_IDGenSelect" items="{localModel>/aChartTypes}" change="onChangeChartType">
+        <core:Item id="_IDGenItem1"  key="{localModel>charttype}" text="{localModel>charttype}"></core:Item>
+         </Select> 
+         <viz:VizFrame id="idVizFrame" vizType="column" width="100%" height="100%">
+
+         <viz:dataset>
+  <viz.data:FlattenedDataset id="_IDGenFlattenedDataset1" data="{/ProductSet}">
+    <viz.data:dimensions>
+      <viz.data:DimensionDefinition id="_IDGenDimensionDefinition"
+        name="Productname"
+        value="{Prdname}" />
+    </viz.data:dimensions>
+
+    <viz.data:measures>
+      <viz.data:MeasureDefinition id="_IDGenMeasureDefinition"
+        name="Productprice"
+        value="{Prdprice}" />
+    </viz.data:measures>
+  </viz.data:FlattenedDataset>
+</viz:dataset>
+
+
+  <viz:feeds> 
+  <viz.feeds:FeedItem id="_IDGenFeedItem1" uid="categoryAxis" type="Dimension" values="Productname">
+</viz.feeds:FeedItem>
+ <viz.feeds:FeedItem id="_IDGenFeedItem2" uid="valueAxis" type="Measure" values="Productprice"></viz.feeds:FeedItem> <!--this feeds are applicable for bar,line,column charts--> 
+<!--pie charts-->
+ <!--<viz.feeds:FeedItem id="_IDGenFeedItem1" uid="size" type="Measure" values="Productprice"></viz.feeds:FeedItem> 
+<viz.feeds:FeedItem id="_IDGenFeedItem2" uid="color" type="Dimension" values="Productname"></viz.feeds:FeedItem>--> 
+</viz:feeds> 
+</viz:VizFrame>
+ </content> 
+</Page>
+</mvc:View>

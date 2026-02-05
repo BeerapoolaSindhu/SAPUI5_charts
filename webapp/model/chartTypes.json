@@ -1,0 +1,8 @@
+{
+  "aChartTypes": [
+    { "charttype": "column" },
+    { "charttype": "bar" },
+    { "charttype": "line" },
+    { "charttype": "pie" }
+  ]
+}
